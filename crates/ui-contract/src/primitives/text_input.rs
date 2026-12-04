@@ -134,6 +134,10 @@ pub struct TextOptions {
     /// A double-click anywhere on the part selects its whole text instead of the word under the pointer: a value that
     /// is one token, such as a number, which a word selection splits at a decimal point and misses beside the text.
     pub double_click_selects_all: bool,
+    /// With `select_on_focus`, only the name is selected, the text before its last dot: a file name's extension stays
+    /// as it is while typing replaces the name, as a file browser renames a file. A text with no dot, or with only a
+    /// leading one (".hidden"), is selected whole.
+    pub select_name_on_focus: bool,
     /// A layer that opens on the field (`FocusOrigin::Open`) leaves the caret where the codec's rule puts it instead
     /// of selecting the whole text: a field that opens to add to its text (an edited comment) rather than replace it.
     pub keep_caret_on_open: bool,
@@ -285,6 +289,7 @@ impl Default for TextOptions {
             select_on_focus: false,
             pointer_caret_on_focus: false,
             double_click_selects_all: false,
+            select_name_on_focus: false,
             keep_caret_on_open: false,
             open_at_start: false,
             select_all: false,

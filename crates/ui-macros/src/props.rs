@@ -183,6 +183,11 @@ const COLLECTION: &[Forwarded] = &[
         "bool",
         "A double click on the rename column renames only on the row's painted name; elsewhere in the column it activates.",
     ),
+    (
+        "rename_selects_name",
+        "bool",
+        "The rename editor selects the name without its extension, the text before its last dot, as a file browser renames a file.",
+    ),
     ("columns", "::std::vec::Vec<$ui::contract::ColumnSpec>", "The columns."),
     (
         "sort",
